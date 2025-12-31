@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="traffic-light">
+        <div id="red" class="light"></div>
+        <div id="yellow" class="light"></div>
+        <div id="green" class="light"></div>
+    </div>
+    <div class="controls">
+        <label>Time red</label>
+        <input id="timeRed" type="number" placeholder="Seconds"><br>
+        <label>Time yellow</label>
+        <input id="timeYellow"  type="number" placeholder="Seconds"><br>
+        <label>Time green</label>
+        <input id="timeGreen" type="number" placeholder="Seconds"><br>
+        <button id="startBtn">Start</button>
+        <button id="resetBtn">Reset</button>
+        <div class="row"></div>
+    </div>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #cce7e8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .traffic-light {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100px;
+            background: black;
+            border-radius: 20px;
+            padding: 10px;
+            margin-right: 900px;
+            
+        }
+        .row{
+            width: 20px;
+            height: 200px;
+            background-color: black;
+            margin-right: 900px;
+            margin-top: -200px;
+        }
+        .light {
+            width: 60px;
+            height: 60px;
+            margin: 10px;
+            border-radius: 50%;
+            background: gray;
+        }
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: gray;
+        }
+        input {
+            margin: 5px;
+            padding: 5px;
+            width: 80px;
+        }
+    </style>
+
+    <script>
+        const redLight = document.getElementById('red');
+        const yellowLight = document.getElementById('yellow');
+        const greenLight = document.getElementById('green');
+
+        const startBtn = document.getElementById('startBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // let redTime, yellowTime, greenTime, interval, currentLight;
+
+        let interval;
+        
+        function setLight(color) {
+            redLight.style.background = color === 'red' ? 'red' : 'gray';
+            yellowLight.style.background = color === 'yellow' ? 'yellow' : 'gray';
+            greenLight.style.background = color === 'green' ? 'green' : 'gray';
+        }
+
+        function startTrafficLight() {
+            clearInterval(interval);
+            let redDuration = parseInt(document.getElementById('timeRed').value) || 3;
+            let yellowDuration = parseInt(document.getElementById('timeYellow').value) || 2;
+            let greenDuration = parseInt(document.getElementById('timeGreen').value) || 3;
+
+            // const sequence = [
+            //     { color: 'red', duration: redDuration },
+            //     { color: 'yellow', duration: yellowDuration },
+            //     { color: 'green', duration: greenDuration }
+            // ];
+            // let index = 0;
+
+            // setLight(sequence[index].color);
+            //     interval = setInterval(() => {
+            //     index = (index + 1) % sequence.length;
+            //     setLight(sequence[index].color);
+            // }, sequence[index].duration * 1000);
+        }
+       
+
+        function changeLight(color, duration) {
+            return new Promise(resolve => {
+                setLight(color);  // Set the light color
+                setTimeout(() => {
+                    setLight(null);  // Turn off the light after the duration
+                    resolve();
+                }, duration * 1000);  // Resolve the Promise after the specified duration
+            });
+        }
+
+        function resetTrafficLight() {
+            clearInterval(interval);
+            setLight(null);
+                document.getElementById('timeRed').value = '';
+                document.getElementById('timeYellow').value = '';
+                document.getElementById('timeGreen').value = '';
+        }
+
+        startBtn.addEventListener('click', startTrafficLight);
+        resetBtn.addEventListener('click', resetTrafficLight);
+
+    </script>
+    
+</body>
+</html>

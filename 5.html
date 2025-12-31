@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="vendor/jquery.kwicks.min.css">
+</head>
+<body>
+
+    <style type="text/css">
+        .kwicks
+        {
+            height: 450px;
+        }
+        .kwicks > li
+        {
+            height: 450px;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        #panel-1{background-image: url(head_slider_img1.png);}
+        #panel-1{background-image: url(head_img2.png)};
+        #panel-1{background-image: url(head_slider_img1.png)};
+        #panel-1{background-image: url(header\ pic.png)};
+    </style>
+    <section class="banner">
+        <div id="fluid-container">
+            <ul class="kwicks">
+                <li id="panel1"></li>
+                <li id="panel2"></li>
+                <li id="panel3"></li>
+                <li id="panel4"></li>
+            </ul>
+        </div>
+    </section>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script type="text/javascript" src="vendor/jquery.kwicks.min.css"></script>   
+    <script>
+        $(document).ready(function() {
+            $(".kwicks").kwicks({
+                maxSize: '60%',
+                behavior: 'menu'
+            });
+        });
+    </script>
+    
+    
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .hide{
+            background-color: black;;
+        }
+        .my{
+            margin-top: 30px;
+            margin-left: 30px;
+        }
+
+    </style>
+    <button class="my">Click me</button>
+
+    <script>
+        const newdiv = document.createElement('div');
+        newdiv.classList.add('first');
+
+        const body = document.body;
+        body.appendChild(newdiv);
+        body.classList.add('imp');
+
+        const header = document.createElement('h1');
+        header.textContent = 'Modal window text';
+        header.classList.add('title');
+
+        newdiv.insertAdjacentElement('beforebegin', header);
+
+        newdiv.innerHTML = header;
+
+        newdiv.style.width = '400px';
+        newdiv.style.height = '300px';
+        newdiv.style.backgroundColor = 'white';
+        newdiv.style.fontSize = '17px';
+        newdiv.style.marginLeft = '600px';
+        newdiv.style.marginTop = '400px';
+        newdiv.style.color = 'white';
+        header.style.color = 'white';
+        header.style.position = 'absolute';
+        header.style.marginTop = '500px'
+        header.style.marginLeft = '650px';
+        
+        const buttons = document.querySelectorAll('.btn');
+        
+        const buttonClick = document.querySelector('.imp');
+        buttonClick.addEventListener('click', () => {
+            body.classList.toggle('hide');
+            header.style.color = 'black';
+            body.style.background = 'black';
+        });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            width: 150px;
+            height: 150px;
+            border: 3px solid green;
+            border-radius: 0;
+            transition: border-radius 0.3s ease-in-out;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input[type="range"] {
+            width: 150px;
+        }
+    </style>
+    <div class="container">
+        <div class="box" id="box"></div>
+        <div class="controls">
+            <label>Top right <input type="range" id="topRight" min="0" max="100" value="0"></label>
+            <label>Top left <input type="range" id="topLeft" min="0" max="100" value="0"></label>
+            <label>Bottom right <input type="range" id="bottomRight" min="0" max="100" value="0"></label>
+            <label>Bottom left <input type="range" id="bottomLeft" min="0" max="100" value="0"></label>
+        </div>
+        <pre id="output"></pre>
+    </div>
+
+    <script>
+        // Получаем элементы
+        const box = document.getElementById("box");
+        const output = document.getElementById("output");
+
+        // Получаем все слайдеры
+        const sliders = {
+            topRight: document.getElementById("topRight"),
+            topLeft: document.getElementById("topLeft"),
+            bottomRight: document.getElementById("bottomRight"),
+            bottomLeft: document.getElementById("bottomLeft")
+        };
+
+        // Функция обновления border-radius
+        function updateBorderRadius() {
+            const topRight = sliders.topRight.value;
+            const topLeft = sliders.topLeft.value;
+            const bottomRight = sliders.bottomRight.value;
+            const bottomLeft = sliders.bottomLeft.value;
+
+            // Применяем стили
+            box.style.borderTopRightRadius = `${topRight}px`;
+            box.style.borderTopLeftRadius = `${topLeft}px`;
+            box.style.borderBottomRightRadius = `${bottomRight}px`;
+            box.style.borderBottomLeftRadius = `${bottomLeft}px`;
+
+            // Обновляем текстовое представление
+            output.textContent = `
+        border-top-right-radius: ${topRight}px;
+        border-top-left-radius: ${topLeft}px;
+        border-bottom-right-radius: ${bottomRight}px;
+        border-bottom-left-radius: ${bottomLeft}px;
+    `;
+        }
+
+        // Добавляем обработчики событий для каждого ползунка
+        Object.values(sliders).forEach(slider => {
+            slider.addEventListener("input", updateBorderRadius);
+        });
+
+        // Вызываем функцию один раз, чтобы отобразить начальные значения
+        updateBorderRadius();
+    </script>
+
+</body>
+
+</html>
